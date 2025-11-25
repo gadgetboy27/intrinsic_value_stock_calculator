@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Intrinsic Value Calculator Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>📊 Stock Intrinsic Value Calculator</h1>
+            <p class="subtitle">Professional DCF Analysis with Real-Time Market Data</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Stock Search & Info -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="symbolSearch" placeholder="Enter stock symbol (e.g., AAPL, MSFT)" autocomplete="off">
+                <button id="fetchDataBtn" class="btn-primary">Fetch Live Data</button>
+                <button id="quickCalcBtn" class="btn-secondary">Quick Valuation</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+            <div id="stockInfo" class="stock-info"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="manual">Manual Input</button>
+            <button class="tab-btn" data-tab="saved">Saved Calculations</button>
+        </div>
+
+        <!-- Manual Input Tab -->
+        <div class="tab-content active" id="manual-tab">
+            <div class="two-column">
+                <!-- Input Form -->
+                <div class="card">
+                    <h2>DCF Parameters</h2>
+                    <form id="dcfForm">
+                        <div class="form-group">
+                            <label for="symbol">Stock Symbol:</label>
+                            <input type="text" id="symbol" name="symbol" required placeholder="AAPL">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="freeCashFlow">Free Cash Flow (FCF):</label>
+                            <input type="number" id="freeCashFlow" name="freeCashFlow" step="any" required placeholder="Auto-populated">
+                            <small>Operating Cash Flow - Capital Expenditures</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="growthRate">Growth Rate (%):</label>
+                            <input type="number" id="growthRate" name="growthRate" step="0.01" value="5" required>
+                            <small>Expected annual growth rate</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="discountRate">Discount Rate / WACC (%):</label>
+                            <input type="number" id="discountRate" name="discountRate" step="0.01" value="10" required>
+                            <small>Weighted Average Cost of Capital</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="terminalGrowthRate">Terminal Growth Rate (%):</label>
+                            <input type="number" id="terminalGrowthRate" name="terminalGrowthRate" step="0.01" value="2.5" required>
+                            <small>Perpetual growth rate (typically 2-3%)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectionYears">Projection Years:</label>
+                            <input type="number" id="projectionYears" name="projectionYears" value="5" required min="1" max="10">
+                        </div>
+
+                        <button type="submit" class="btn-calculate">Calculate DCF Valuation</button>
+                        <button type="button" id="resetBtn" class="btn-secondary">Reset Form</button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="card">
+                    <h2>Valuation Results</h2>
+                    <div id="results" class="results-container">
+                        <p class="placeholder">Enter stock data and click Calculate to see valuation results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Calculations Tab -->
+        <div class="tab-content" id="saved-tab">
+            <div class="card">
+                <h2>Saved Calculations</h2>
+                <div id="savedCalculations" class="saved-list">
+                    <p class="placeholder">No saved calculations yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Fetching market data...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <footer>
+        <p>&copy; 2024 Stock Intrinsic Value Calculator | Powered by Yahoo Finance API</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
