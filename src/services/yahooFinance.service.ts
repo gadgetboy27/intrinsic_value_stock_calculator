@@ -1,4 +1,4 @@
-import yahooFinance from 'yahoofinance2';
+import yahooFinance from 'yahoo-finance2';
 import { StockQuote, FinancialData } from '../models/stock.model';
 
 export class YahooFinanceService {
