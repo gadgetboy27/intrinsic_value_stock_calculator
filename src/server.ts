@@ -56,18 +56,14 @@ app.get('/health', (req: Request, res: Response) => {
 app.use('/api/stocks', stockRoutes);
 app.use('/api/valuation', valuationRoutes);
 
-// Serve frontend for all other routes
-app.get('*', (req: Request, res: Response) => {
-  res.sendFile(path.join(__dirname, '../public/index.html'));
-});
-
 // Error handling middleware (must be last)
 app.use(errorHandler);
 
-// Start server
-const PORT = config.port;
-app.listen(PORT, () => {
-  console.log(`
+// Start server only if not in Vercel environment
+if (process.env.VERCEL !== '1') {
+  const PORT = config.port;
+  app.listen(PORT, () => {
+    console.log(`
 ╔═══════════════════════════════════════════════════════════╗
 ║  Stock Intrinsic Value Calculator API                     ║
 ╚═══════════════════════════════════════════════════════════╝
@@ -92,6 +88,7 @@ app.listen(PORT, () => {
 
   Press Ctrl+C to stop
   `);
-});
+  });
+}
 
 export default app;
